@@ -45,14 +45,14 @@ small{display:block;text-align:center;color:#667;margin-top:16px}
   </ul>
   <footer><p>詳しい金額はお電話でご相談ください</p><a href="tel:0246688707">0246-68-8707</a></footer>
   <p style="text-align:center;margin-top:18px"><a href="../kusunoki-moushikomi/">入居申込書のページへ</a></p>
-  <small>表示の金額は目安です。詳しくはお電話でご確認ください。<br>v2026.12.12-1</small>
+  <small>表示の金額は目安です。詳しくはお電話でご確認ください。<br>v2026.12.15-1</small>
 </main>
 <script>
 const BASE = {'要支援1':183,'要支援2':313,'要介護1':542,'要介護2':609,'要介護3':679,'要介護4':744,'要介護5':813};
 const FIXED = [['家賃',57000],['食費（税込）',51000],['水道光熱費',25000],['管理費',30000]];
 function care(level, rate){
-  // 夜間看護体制加算Ⅰ(18/日)は要介護のみ。サービス提供体制6/日、協力医療機関100/月、生産性向上10/月
-  const units = (BASE[level] + 6 + (level.startsWith('要介護') ? 18 : 0))*30 + 100 + 10;
+  // 夜間看護体制加算Ⅱ(9/日)は要介護のみ。サービス提供体制6/日、協力医療機関100/月、生産性向上10/月
+  const units = (BASE[level] + 6 + (level.startsWith('要介護') ? 9 : 0))*30 + 100 + 10;
   const cost = (units + Math.round(units*0.122))*10;   // 処遇改善12.2%、1単位10円
   return cost - Math.floor(cost*(10-rate)/10);
 }
@@ -71,7 +71,7 @@ function render(){
   $('rows').innerHTML = FIXED.map(([l,n])=>`<tr><td>${l}</td><td>${yen(n)}</td></tr>`).join('');
 }
 addEventListener('change', render); render();
-console.assert(care('要介護5',1)===28297, '要介護5・1割');
+console.assert(care('要介護5',1)===27994, '要介護5・1割');
 console.assert(care('要支援1',1)===Math.floor((5780+705)), '要支援1・1割');
 </script>
 </html>
